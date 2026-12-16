@@ -1,0 +1,38 @@
+name: Build Drop Zone APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'DROP-ZONE/**'
+      - '.github/workflows/drop-zone-android-apk.yml'
+    branches: [main, master]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: DROP-ZONE
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - run: npx cap add android
+      - run: npx cap sync android
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drop-zone-debug-apk
+          path: DROP-ZONE/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
