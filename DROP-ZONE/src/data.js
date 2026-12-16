@@ -6,5 +6,7 @@ export function normalize(payload) {
   if (Array.isArray(data?.br)) return data.br;
   if (Array.isArray(data?.items)) return data.items;
   if (Array.isArray(data?.entries)) return data.entries;
+  if (Array.isArray(data?.motds)) return data.motds;
+  if (Array.isArray(data?.messages)) return data.messages;
   return [];
 }
