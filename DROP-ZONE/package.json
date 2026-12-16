@@ -1,0 +1,10 @@
+{
+  "name": "drop-zone-fortnite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drop Zone Fortnite companion app",
+  "scripts": {"start":"vite --host 0.0.0.0","build":"vite build","android:add":"cap add android","android:sync":"cap sync android","android:open":"cap open android","test":"node --test","check":"node --check src/main.js && npm test"},
+  "dependencies": {"@capacitor/android":"^7.4.3","@capacitor/core":"^7.4.3"},
+  "devDependencies": {"@capacitor/cli":"^7.4.3","vite":"^6.4.6"},
+  "type":"module"
+}
