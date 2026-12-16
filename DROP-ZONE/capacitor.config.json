@@ -1,0 +1,6 @@
+{
+  "appId": "com.dropzone.fortnite",
+  "appName": "Drop Zone",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
